@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Photo gallery from Bright Futures Academy programmes, events and community workshops.">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'">
+<title>Gallery | Bright Futures Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Bright Futures Academy</h1>
+<nav aria-label="Main navigation"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="mission.html">Mission</a></li>
+<li><a href="programmes.html">Programmes</a></li>
+<li><a href="impact.html">Impact</a></li>
+<li><a href="gallery.html" class="active">Gallery</a></li>
+<li><a href="enquiry.html">Enquiries</a></li>
+<li><a href="donate.html">Donate</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul></nav>
+</header>
+<main class="container">
+<section>
+<h2>Gallery</h2>
+<p>Moments from our classrooms, mentorship sessions, workshops and community events.</p>
+
+<div class="gallery-filters" role="tablist">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="tutoring">Tutoring</button>
+  <button data-filter="digital">Digital</button>
+  <button data-filter="mentor">Mentorship</button>
+  <button data-filter="events">Events</button>
+</div>
+
+<div class="gallery-grid" id="gallery">
+  <figure data-cat="tutoring"><img src="images/galley 1.jpeg" alt="Tutoring session"><figcaption>One-on-one tutoring</figcaption></figure>
+  <figure data-cat="digital"><img src="images/gallery 2.jpg" alt="Computer training"><figcaption>Digital skills lab</figcaption></figure>
+  <figure data-cat="mentor"><img src="images/gallery 3.webp" alt="Mentorship"><figcaption>Mentorship session</figcaption></figure>
+  <figure data-cat="events"><img src="images/gallery 4.avif" alt="Career workshop"><figcaption>Career workshop</figcaption></figure>
+  <figure data-cat="tutoring"><img src="images/gallery 5.jpeg" alt="After school"><figcaption>After-school support</figcaption></figure>
+  <figure data-cat="events"><img src="images/gallery 6.jpg" alt="Community event"><figcaption>Community learning event</figcaption></figure>
+  <figure data-cat="events"><img src="images/gallery 7.webp" alt="Students learning"><figcaption>Celebrating our learners</figcaption></figure>
+  <figure data-cat="mentor"><img src="images/gallery 8.jpeg" alt="Group of students"><figcaption>Our community</figcaption></figure>
+  <figure data-cat="digital"><img src="images/gallery 9.webp" alt="Supporting learners"><figcaption>Resources funded by donations</figcaption></figure>
+</div>
+</section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button type="button" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" alt="">
+</div>
+
+<footer><p>&copy; 2026 Bright Futures Academy | ST10490680 Hazel Bwanausi</p></footer>
+<script src="js/main.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var grid=document.getElementById('gallery');
+  var filters=document.querySelectorAll('.gallery-filters button');
+  filters.forEach(function(b){
+    b.addEventListener('click',function(){
+      filters.forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      var f=b.dataset.filter;
+      grid.querySelectorAll('figure').forEach(function(fig){
+        fig.style.display=(f==='all'||fig.dataset.cat===f)?'':'none';
+      });
+    });
+  });
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+  grid.querySelectorAll('figure').forEach(function(fig){
+    fig.addEventListener('click',function(){
+      var img=fig.querySelector('img');
+      lbImg.src=img.src; lbImg.alt=img.alt; lb.classList.add('open');
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){lb.classList.remove('open');});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});
+});
+</script>
+</body>
+</html>

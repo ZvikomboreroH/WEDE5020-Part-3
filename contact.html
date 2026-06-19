@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact Bright Futures Academy — email, phone, location and a secure message form.">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://www.google.com; script-src 'self'">
+<title>Contact Us | Bright Futures Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Bright Futures Academy</h1>
+<nav aria-label="Main navigation"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="mission.html">Mission</a></li>
+<li><a href="programmes.html">Programmes</a></li>
+<li><a href="impact.html">Impact</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="enquiry.html">Enquiries</a></li>
+<li><a href="donate.html">Donate</a></li>
+<li><a href="contact.html" class="active">Contact</a></li>
+</ul></nav>
+</header>
+<section class="contact">
+<h2>Contact Us</h2>
+<p>Email: <a href="mailto:info@brightfutures.org">info@brightfutures.org</a> · Phone: +27 12 345 6789</p>
+
+<h3>Our Location</h3>
+<div class="map">
+<iframe title="Map showing Johannesburg" src="https://www.google.com/maps?q=Johannesburg&output=embed" width="100%" height="300" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<form id="contactForm" class="form-wrap" novalidate autocomplete="on">
+  <h3 style="margin-top:0;color:var(--primary)">Send us a message</h3>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+  <label for="cName">Full name *</label>
+  <input id="cName" name="name" type="text" maxlength="80" required>
+  <span class="error" id="cNameErr"></span>
+
+  <label for="cEmail">Email *</label>
+  <input id="cEmail" name="email" type="email" maxlength="120" required>
+  <span class="error" id="cEmailErr"></span>
+
+  <label for="cSubject">Subject *</label>
+  <input id="cSubject" name="subject" type="text" maxlength="120" required>
+  <span class="error" id="cSubjectErr"></span>
+
+  <label for="cMessage">Message *</label>
+  <textarea id="cMessage" name="message" minlength="10" maxlength="2000" required></textarea>
+  <span class="error" id="cMessageErr"></span>
+
+  <button type="submit" class="btn">Send Message</button>
+  <div id="contactStatus" class="form-status" role="status" aria-live="polite"></div>
+</form>
+</section>
+<footer><p>&copy; 2026 Bright Futures Academy | ST10490680 Hazel Bwanausi</p></footer>
+<script src="js/main.js" defer></script>
+<script src="js/forms.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded',function(){window.initContactForm&&window.initContactForm();});</script>
+</body>
+</html>

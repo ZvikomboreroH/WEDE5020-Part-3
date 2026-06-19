@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Enquire about Bright Futures Academy services, products, tutoring costs or volunteering — get instant cost and availability information.">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'">
+<title>Enquiries | Bright Futures Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Bright Futures Academy</h1>
+<nav aria-label="Main navigation"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="mission.html">Mission</a></li>
+<li><a href="programmes.html">Programmes</a></li>
+<li><a href="impact.html">Impact</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="enquiry.html" class="active">Enquiries</a></li>
+<li><a href="donate.html">Donate</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul></nav>
+</header>
+<main class="container">
+<section>
+<h2>Make an Enquiry</h2>
+<p>Ask about our services, products, or volunteering opportunities. After validation, we'll show you indicative cost and availability instantly.</p>
+
+<form id="enquiryForm" class="form-wrap" novalidate autocomplete="on">
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+  <label for="eName">Full name *</label>
+  <input id="eName" name="name" type="text" maxlength="80" required>
+  <span class="error" id="eNameErr"></span>
+
+  <label for="eEmail">Email *</label>
+  <input id="eEmail" name="email" type="email" maxlength="120" required>
+  <span class="error" id="eEmailErr"></span>
+
+  <label for="ePhone">Phone (optional)</label>
+  <input id="ePhone" name="phone" type="tel" maxlength="20" pattern="[+0-9 ()\-]{7,20}">
+  <span class="error" id="ePhoneErr"></span>
+
+  <label for="eService">What are you enquiring about? *</label>
+  <select id="eService" name="service" required>
+    <option value="">— Please choose —</option>
+  </select>
+  <span class="error" id="eServiceErr"></span>
+
+  <label for="eDetails">Tell us more *</label>
+  <textarea id="eDetails" name="details" minlength="5" maxlength="1500" required placeholder="Number of learners, dates, location, etc."></textarea>
+  <span class="error" id="eDetailsErr"></span>
+
+  <button type="submit" class="btn">Submit Enquiry</button>
+  <div id="enquiryStatus" class="form-status" role="status" aria-live="polite"></div>
+</form>
+</section>
+</main>
+<footer><p>&copy; 2026 Bright Futures Academy | ST10490680 Hazel Bwanausi</p></footer>
+<script src="js/main.js" defer></script>
+<script src="js/forms.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded',function(){window.initEnquiryForm&&window.initEnquiryForm();});</script>
+</body>
+</html>
